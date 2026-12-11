@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c62"><title>Deleghe Professionisti</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark">DP</span><div><strong>Deleghe Professionisti</strong><small>Gestione incarichi e documenti</small></div></div><button id="logoutBtn" class="button ghost hidden">Esci</button></header>
+<main class="shell">
+<section id="loading" class="panel center"><p>Caricamento applicazione…</p></section>
+<section id="setupNotice" class="panel hidden"><h1>Configurazione necessaria</h1><p>La pagina è pronta, ma deve essere collegata al progetto Supabase. Inserisci URL e chiave pubblica in <code>config.js</code> e applica lo schema <code>supabase/schema.sql</code>.</p></section>
+<section id="authView" class="panel auth hidden">
+  <div class="eyebrow">AREA RISERVATA</div><h1>Accedi</h1><p class="muted">Usa le credenziali autorizzate per accedere alle deleghe.</p>
+  <form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="button primary full" type="submit">Accedi</button><p id="authError" class="error" role="alert"></p></form>
+</section>
+<section id="appView" class="hidden">
+  <div class="intro"><div><div class="eyebrow">WORKSPACE</div><h1>Nuova delega</h1><p class="muted">Compila i dati dell'incarico e genera il PDF direttamente nel browser.</p></div><span class="secure"><span></span> Sessione protetta</span></div>
+  <div class="notice"><strong>Nota:</strong> i PDF sono bozze tecniche finché non vengono integrati e verificati i modelli ufficiali RL, DL e CS. Non utilizzarli per la firma.</div>
+  <form id="delegaForm" class="panel form-panel">
+    <div class="section-title"><span>01</span><div><h2>Tipo di incarico</h2><p>Seleziona il documento da predisporre.</p></div></div>
+    <div class="field-grid two"><label>Tipo delega<select id="tipo" required><option value="RL">RL – Responsabile dei Lavori</option><option value="DL">DL – Direttore dei Lavori</option><option value="CS">CS – Coordinatore per la Sicurezza</option></select></label><label>Committente<select id="client" required><option value="">Caricamento committenti…</option></select></label></div>
+    <div id="clientInfo" class="client-info hidden"></div>
+    <div class="section-title separated"><span>02</span><div><h2>Dati dell'incarico</h2><p>Inserisci professionista e dettagli dell'intervento.</p></div></div>
+    <div class="field-grid two"><label>Professionista delegato<input id="professional" required placeholder="Nome e cognome"></label><label>Luogo<input id="place" required placeholder="Comune / sede"></label><label>Data intervento<input id="date" type="date" required></label></div>
+    <label>Descrizione intervento<textarea id="description" rows="4" required placeholder="Descrivi brevemente l'intervento…"></textarea></label>
+    <div class="actions"><button type="submit" class="button primary">Genera PDF <span aria-hidden="true">↗</span></button><span id="formStatus" class="muted" aria-live="polite"></span></div>
+  </form>
+  <section class="panel clients-panel"><div class="section-title"><span>03</span><div><h2>Committenti</h2><p>Rubrica collegata al database condiviso.</p></div></div><div id="clientsList" class="clients-list"></div></section>
+</section>
+</main>
+<footer>Deleghe Professionisti <span>·</span> Applicazione web</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="./config.js"></script><script src="./app.js"></script>
+</body></html>
