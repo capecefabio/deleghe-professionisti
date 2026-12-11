@@ -1,44 +1,41 @@
-# Deleghe Professionisti
+# Deleghe Professionisti — web app statica
 
-MVP iniziale per compilare i dati di una delega e generare un PDF provvisorio.
+Frontend realizzato con HTML, CSS e JavaScript, utilizzabile dai browser moderni su desktop, tablet e smartphone.
 
-## Stato
+## Architettura
+- GitHub Pages: pubblicazione dei file statici.
+- Supabase Auth: accesso con email e password.
+- Supabase PostgreSQL: archivio condiviso dei committenti con Row Level Security.
+- jsPDF: generazione del PDF direttamente nel browser.
 
-- Backend FastAPI.
-- Database SQLite inizializzato automaticamente con i due committenti precaricati.
-- Form web per RL, DL e CS.
-- Generazione di PDF tecnici **non validi per la sottoscrizione**.
+Non è richiesto un backend Python o Node.js.
 
-I PDF generati in questa versione NON riproducono i modelli ufficiali né le relative clausole. Prima dell'uso operativo occorre integrare e verificare i modelli originali RL, DL e CS.
+## Configurazione Supabase
+1. Crea un progetto Supabase.
+2. Nel SQL Editor esegui `supabase/schema.sql`.
+3. In Authentication crea manualmente gli utenti autorizzati. Lascia disabilitata la registrazione pubblica.
+4. Copia Project URL e anon/public key da Project Settings > API.
+5. Inseriscili in `config.js` nei campi `supabaseUrl` e `supabaseAnonKey`.
 
-## Avvio locale
+La chiave anon è destinata al browser: la protezione dei dati dipende dalle policy RLS. Non inserire mai service_role key nel frontend.
 
-Richiede Python 3.11 o superiore.
+## Pubblicazione GitHub Pages
+1. Repository Settings > Pages.
+2. In Build and deployment seleziona Deploy from a branch.
+3. Seleziona branch `main`, cartella `/ (root)`, quindi Save.
+4. La pagina sarà disponibile all'indirizzo `https://capecefabio.github.io/deleghe-professionisti/`.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export APP_USER=admin
-export APP_PASSWORD='inserire-una-password-lunga'
-uvicorn app:app --reload
-```
+In alternativa, il workflow GitHub Actions incluso pubblica automaticamente il sito su GitHub Pages dopo aver abilitato Pages con source GitHub Actions nelle impostazioni del repository.
 
-Aprire http://127.0.0.1:8000. Il browser chiederà le credenziali HTTP Basic.
+## Stato funzionale
+- Login Supabase.
+- Lettura committenti dal database condiviso.
+- Selezione del tipo RL, DL o CS.
+- Compilazione dati dell'incarico.
+- Generazione PDF lato browser.
 
-## Configurazione
+## Attenzione ai modelli
+Il PDF attuale è una bozza tecnica e non riproduce i modelli legali originali. Non va firmato né utilizzato operativamente. Per completare RL e DL servono i PDF modello originali; per CS serve anche il relativo modello. Clausole e impaginazione dovranno essere riportate fedelmente e verificate.
 
-- `APP_USER`: utente per l'accesso (default: admin).
-- `APP_PASSWORD`: password obbligatoria. Senza questa variabile l'app non è utilizzabile.
-- `DATABASE_PATH`: percorso del database SQLite (default: `./deleghe.sqlite3`).
-
-## Prima della pubblicazione
-
-Non distribuire questa versione su Internet senza:
-1. autenticazione adeguata e gestione degli utenti;
-2. HTTPS e segreti configurati nell'hosting, mai nel repository;
-3. database persistente con backup;
-4. verifica dei permessi e dei requisiti privacy;
-5. sostituzione dei PDF provvisori con i modelli ufficiali approvati.
-
-Per un hosting multiutente si raccomanda PostgreSQL gestito. SQLite è previsto qui solo per sviluppo e test.
+## Privacy e sicurezza
+Il repository dovrebbe restare privato. GitHub Pages pubblica il contenuto del sito: non inserire dati personali dei committenti, credenziali o segreti nei file frontend. I dati dei committenti sono nel database Supabase protetto da autenticazione e RLS. Prima dell'uso effettivo verificare configurazione, utenti autorizzati, backup e requisiti privacy aziendali.
