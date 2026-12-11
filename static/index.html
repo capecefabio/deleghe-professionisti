@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deleghe Professionisti</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#20242a;background:#f4f6f8}
+    body{margin:0;padding:32px 16px}.wrap{max-width:760px;margin:auto}
+    h1{font-size:26px;margin:0 0 8px}.muted{color:#626b75;line-height:1.5}
+    form{background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0000000d;margin-top:22px}
+    label{display:block;font-weight:600;margin:16px 0 6px}
+    input,select,textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd2d9;border-radius:7px;font:inherit}
+    textarea{min-height:110px;resize:vertical}
+    button{margin-top:22px;background:#0756a5;color:white;border:0;border-radius:7px;padding:12px 18px;font-size:15px;cursor:pointer}
+    .warning{background:#fff4d8;border:1px solid #efd48a;padding:13px;border-radius:8px;margin-top:18px;line-height:1.45}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}body{padding:22px 12px}}
+  </style>
+</head>
+<body><main class="wrap">
+  <h1>Deleghe professionisti</h1>
+  <p class="muted">Compila i dati dell'incarico e genera una bozza PDF.</p>
+  <div class="warning"><strong>Versione MVP:</strong> i PDF sono bozze tecniche. Non riproducono ancora i modelli ufficiali RL/DL/CS e non devono essere firmati o utilizzati come documenti definitivi.</div>
+  <form method="post" action="/api/deleghe">
+    <div class="grid">
+      <div><label for="tipo">Tipo delega</label><select id="tipo" name="tipo" required><option value="RL">RL – Responsabile dei Lavori</option><option value="DL">DL – Direttore dei Lavori</option><option value="CS">CS – Coordinatore per la Sicurezza</option></select></div>
+      <div><label for="client_id">Committente</label><select id="client_id" name="client_id" required><option value="">Caricamento...</option></select></div>
+    </div>
+    <label for="professional">Professionista delegato</label><input id="professional" name="professional" required>
+    <div class="grid">
+      <div><label for="place">Luogo</label><input id="place" name="place" required></div>
+      <div><label for="intervention_date">Data intervento</label><input id="intervention_date" name="intervention_date" type="date" required></div>
+    </div>
+    <label for="description">Descrizione intervento</label><textarea id="description" name="description" required></textarea>
+    <button type="submit">Genera bozza PDF</button>
+  </form>
+</main>
+<script>
+fetch('/api/clients').then(r=>{if(!r.ok)throw new Error('Errore caricamento committenti');return r.json()})
+.then(items=>{const s=document.querySelector('#client_id');s.innerHTML='<option value="">Seleziona un committente</option>';items.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;s.appendChild(o)})})
+.catch(()=>{document.querySelector('#client_id').innerHTML='<option value="">Impossibile caricare i committenti</option>'});
+</script>
+</body></html>
